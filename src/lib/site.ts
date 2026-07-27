@@ -4,15 +4,25 @@
 export const site = {
   naziv: "Cvećara Matiola",
   slogan: "Buketi rađeni rukom, u Kraljevu",
+
+  // Produkcijski domen — JEDINI izvor istine za sve apsolutne URL-ove
+  // (sitemap, robots, canonical, OpenGraph, JSON-LD). Kad se domen kupi,
+  // menja se SAMO ova linija (bez „/" na kraju). Placeholder do tada.
+  url: "https://matiola.rs",
   opis:
-    "Cvećara Matiola iz Kraljeva: buketi za rođendane, venčanja i sve prilike " +
-    "između. Pogledajte ponudu i pozovite da vam napravimo vaš.",
+    "Cvećara Matiola u Kovačima (Kraljevo): buketi za rođendane, venčanja i " +
+    "sve prilike između. Pogledajte ponudu i pozovite da vam napravimo vaš.",
 
   telefon: "+381 62 756 113",
   telefonPrikaz: "062 756 113",
 
   adresa: {
     ulica: "Žička 92",
+    // Naselje/deo grada — radnja se i na Instagramu i na Google listingu vodi
+    // „u Kovačima". Hiper-lokalna reč: neko ko pretražuje „cvećara Kovači" ili
+    // „cvećara kod Žiče" treba da nas nađe. Stoji u vidljivom tekstu (footer,
+    // kontakt, hero), ne samo u meta.
+    naselje: "Kovači",
     grad: "Kraljevo",
     postanski: "36000",
     drzava: "Srbija",

@@ -28,6 +28,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // metadataBase: bez njega Next sve OG/canonical URL-ove računa od
+  // `localhost` (uz upozorenje u buildu). Sa njim su relativni putevi
+  // (`canonical: "/"`, OG slika) razrešeni na pravi domen.
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.naziv}, Kraljevo`,
     template: `%s · ${site.naziv}`,
@@ -35,16 +39,26 @@ export const metadata: Metadata = {
   description: site.opis,
   keywords: [
     "cvećara Kraljevo",
+    "cvećara Kovači",
+    "cvećara Kovači Kraljevo",
     "cveće Kraljevo",
     "buketi Kraljevo",
+    "cvećara kod Žiče",
     "Matiola",
     "svadbeni buket Kraljevo",
   ],
+  // Canonical za početnu. Podstranice postavljaju svoj (`alternates.canonical`)
+  // u sopstvenoj metadata — inače naslede ovaj i sve bi pokazivalo na „/".
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${site.naziv}, Kraljevo`,
     description: site.opis,
+    url: site.url,
+    siteName: site.naziv,
     locale: "sr_RS",
     type: "website",
+    // OG slika se dodaje sama iz app/opengraph-image.jpg (file convention);
+    // Next joj upiše apsolutni URL i dimenzije, i twitter karticu.
   },
 };
 

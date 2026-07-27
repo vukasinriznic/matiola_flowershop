@@ -1,3 +1,5 @@
+import { existsSync } from "fs";
+import path from "path";
 import type { KategorijaSlug } from "./site";
 
 export type Buket = {
@@ -9,15 +11,19 @@ export type Buket = {
   kategorija: KategorijaSlug;
   cenaOd: number | null; // null = "cena na upit"
   istaknut: boolean;
-  slikaUrl: string | null; // null dok vlasnica ne postavi fotografiju
+  slikaUrl: string | null; // popunjava se SAM iz public/buketi/ (vidi nadjiSliku)
 };
+
+// Seed bez `slikaUrl` — putanja slike se ne upisuje ručno, nego se izvodi iz
+// slug-a (nadjiSliku). Tako dodavanje fotografije ne dira ovaj niz.
+type SeedBuket = Omit<Buket, "slikaUrl">;
 
 /**
  * Privremeni podaci dok se ne poveže Supabase.
  * Sve funkcije ispod su async namerno — kada baza dođe, menja se samo telo
  * funkcije, a stranice koje ih pozivaju ostaju netaknute.
  */
-const seed: Buket[] = [
+const seed: SeedBuket[] = [
   {
     id: "1",
     slug: "sebojeva-tisina",
@@ -29,7 +35,6 @@ const seed: Buket[] = [
     kategorija: "sezonsko",
     cenaOd: 3500,
     istaknut: true,
-    slikaUrl: null,
   },
   {
     id: "2",
@@ -42,7 +47,6 @@ const seed: Buket[] = [
     kategorija: "rodjendan",
     cenaOd: 2800,
     istaknut: true,
-    slikaUrl: null,
   },
   {
     id: "3",
@@ -55,7 +59,6 @@ const seed: Buket[] = [
     kategorija: "vencanje",
     cenaOd: null,
     istaknut: true,
-    slikaUrl: null,
   },
   {
     id: "4",
@@ -67,7 +70,6 @@ const seed: Buket[] = [
     kategorija: "sahrana",
     cenaOd: 4000,
     istaknut: false,
-    slikaUrl: null,
   },
   {
     id: "5",
@@ -79,7 +81,6 @@ const seed: Buket[] = [
     cenaOd: 3200,
     // Istaknut da „Buketi ovog meseca" ima pun donji red (1 veliki + 3).
     istaknut: true,
-    slikaUrl: null,
   },
   {
     id: "6",
@@ -90,23 +91,40 @@ const seed: Buket[] = [
     kategorija: "sobne-biljke",
     cenaOd: 2200,
     istaknut: false,
-    slikaUrl: null,
   },
 ];
 
+// Formati koje tražimo, redom. Vlasnica najčešće šalje .jpg sa telefona; .webp
+// je tu ako se slika ručno optimizuje. next/image svejedno u letu pravi AVIF/WebP.
+const EKSTENZIJE = [".jpg", ".jpeg", ".png", ".webp"];
+
+/**
+ * „Drop-in" fotografija: ako u `public/buketi/` postoji fajl sa imenom slug-a
+ * (npr. `sebojeva-tisina.jpg`), vraća njegovu putanju — inače `null` (pa se crta
+ * botanička zamena). Provera je na fajl-sistemu, na build-u (strane su statične),
+ * pa je dovoljno DODATI fajl: nikakva izmena koda nije potrebna.
+ */
+function nadjiSliku(slug: string): string | null {
+  for (const ext of EKSTENZIJE) {
+    const putanja = path.join(process.cwd(), "public", "buketi", `${slug}${ext}`);
+    if (existsSync(putanja)) return `/buketi/${slug}${ext}`;
+  }
+  return null;
+}
+
+function saSlikom(b: SeedBuket): Buket {
+  return { ...b, slikaUrl: nadjiSliku(b.slug) };
+}
+
 export async function sviBuketi(): Promise<Buket[]> {
-  return seed;
+  return seed.map(saSlikom);
 }
 
 export async function istaknutiBuketi(): Promise<Buket[]> {
-  return seed.filter((b) => b.istaknut);
+  return seed.filter((b) => b.istaknut).map(saSlikom);
 }
 
 export async function buketPoSlugu(slug: string): Promise<Buket | null> {
-  return seed.find((b) => b.slug === slug) ?? null;
-}
-
-export function formatCena(cenaOd: number | null): string {
-  if (cenaOd === null) return "Cena na upit";
-  return `od ${cenaOd.toLocaleString("sr-RS")} RSD`;
+  const b = seed.find((x) => x.slug === slug);
+  return b ? saSlikom(b) : null;
 }

@@ -188,7 +188,7 @@ export function Hero() {
             naslov i dve akcije. Priča o cvećari je premeštena u sekciju ispod. */}
         <div className="mx-auto w-full max-w-3xl px-6 pt-16 text-center">
           <p className="nadnaslov hero-uvod-nadnaslov" style={kasni(80)}>
-            Kraljevo · Žička 92
+            Kovači, Kraljevo · Žička 92
           </p>
           {/* leading 1.12 (ne 1.05): kvačice na č/ć/š/ž idu iznad visine
               verzala, pa se na tesnom proredu sudaraju sa redom iznad.
@@ -197,17 +197,17 @@ export function Hero() {
               kašnjenjem; razmaci `{" "}` drže reči razdvojene. */}
           <h1 className="mt-5 font-naslov text-6xl leading-[1.12] text-ink sm:text-7xl lg:text-8xl">
             <span className="hero-rec" style={kasni(220)}>
-              Cveće
+              Svaki
             </span>{" "}
             <span className="hero-rec" style={kasni(330)}>
-              koje
+              buket
             </span>
             <br />
             <span className="hero-rec" style={kasni(440)}>
-              nešto
+              nosi
             </span>{" "}
             <span className="hero-rec" style={kasni(550)}>
-              znači
+              uspomenu
             </span>
           </h1>
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">

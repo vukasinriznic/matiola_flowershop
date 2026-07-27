@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { LokalniBiznisSema } from "@/components/LokalniBiznisSema";
+import { MapaFacada } from "@/components/MapaFacada";
 import { PozivDugme } from "@/components/PozivDugme";
 import { RadnoStanje } from "@/components/RadnoStanje";
 import { grupisiRadnoVreme } from "@/lib/radnoVreme";
@@ -8,27 +10,10 @@ import { site } from "@/lib/site";
 // Kašnjenje load-ulaza po elementu (isti obrazac kao hero).
 const kasni = (ms: number) => ({ "--kasni": `${ms}ms` }) as CSSProperties;
 
-/**
- * Srpski nazivi dana → schema.org `DayOfWeek`.
- *
- * Obavezno: schema.org priznaje isključivo engleske vrednosti. Sa „Ponedeljak"
- * blok radnog vremena je sintaksno ispravan JSON, ali ga Google odbacuje kao
- * nepoznat dan — dakle tiho ne radi ništa. Otkriveno proverom izlaza, ne bi se
- * videlo na stranici.
- */
-const DAN_U_SEMI: Record<(typeof site.radnoVreme)[number]["dan"], string> = {
-  Ponedeljak: "Monday",
-  Utorak: "Tuesday",
-  Sreda: "Wednesday",
-  Četvrtak: "Thursday",
-  Petak: "Friday",
-  Subota: "Saturday",
-  Nedelja: "Sunday",
-};
-
 export const metadata: Metadata = {
   title: "Kontakt",
-  description: `Cvećara Matiola, ${site.adresa.ulica}, ${site.adresa.grad}. Pozovite nas ili svratite; buket radimo po vašoj želji.`,
+  description: `Cvećara Matiola, ${site.adresa.ulica}, ${site.adresa.naselje} (${site.adresa.grad}). Pozovite nas ili svratite; buket radimo po vašoj želji.`,
+  alternates: { canonical: "/kontakt" },
 };
 
 /**
@@ -39,7 +24,7 @@ export const metadata: Metadata = {
  * jedina konverzija sajta. Sve ovde vodi ka pozivu ili dolasku u radnju.
  */
 export default function KontaktStrana() {
-  const { ulica, grad, postanski, drzava } = site.adresa;
+  const { ulica, naselje, grad, postanski, drzava } = site.adresa;
   const punaAdresa = `${ulica}, ${postanski} ${grad}`;
   const mapaUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${site.naziv}, ${punaAdresa}`,
@@ -71,7 +56,7 @@ export default function KontaktStrana() {
             className="strana-uvod-blok max-w-xl pt-3 text-lg leading-relaxed text-tiho-tekst"
             style={kasni(320)}
           >
-            Najbrže je telefonom: recite za koju je priliku i kad vam treba,
+            Najbrže je telefonom - recite za koju je priliku i kad vam treba,
             pa se dogovorimo oko cveća i boja. Možete i svratiti u radnju.
           </p>
         </div>
@@ -98,7 +83,9 @@ export default function KontaktStrana() {
               <div className="space-y-3">
                 <p className="nadnaslov">Adresa</p>
                 <address className="not-italic leading-relaxed text-ink">
-                  {ulica}, {postanski} {grad}, {drzava}
+                  {ulica}, {naselje}
+                  <br />
+                  {postanski} {grad}, {drzava}
                 </address>
                 <a
                   href={mapaUrl}
@@ -150,54 +137,19 @@ export default function KontaktStrana() {
             {/* Mapa raste sa levom kolonom (h-full), a min-visina čuva format
                 na telefonu gde je kolona ispod informacija. */}
             <div className="relative h-full min-h-[380px] overflow-hidden rounded-nezno border border-granica bg-sekcija lg:min-h-[480px]">
-              <iframe
-                src={mapaEmbedUrl}
-                title={`Mapa: ${site.naziv}, ${punaAdresa}`}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full border-0"
+              <MapaFacada
+                embedUrl={mapaEmbedUrl}
+                naslov={site.naziv}
+                adresa={punaAdresa}
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Strukturirani podaci — bez njih se mala radnja teško nalazi u lokalnoj
-          pretrazi. Koordinate stoje u site.ts baš zbog ovoga.
-          `openingHoursSpecification` se generiše iz istog izvora kao i tabela
-          gore, pa ne mogu da se raziđu. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Florist",
-            name: site.naziv,
-            description: site.opis,
-            telephone: site.telefon,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: ulica,
-              addressLocality: grad,
-              postalCode: postanski,
-              addressCountry: "RS",
-            },
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: site.koordinate.lat,
-              longitude: site.koordinate.lng,
-            },
-            openingHoursSpecification: site.radnoVreme.map((d) => ({
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: DAN_U_SEMI[d.dan],
-              opens: d.od,
-              closes: d.do,
-            })),
-            sameAs: [site.instagram],
-          }),
-        }}
-      />
+      {/* Strukturirani podaci (Florist) — bez njih se mala radnja teško nalazi
+          u lokalnoj pretrazi. Izdvojeni u komponentu, ista i na početnoj. */}
+      <LokalniBiznisSema />
     </main>
   );
 }

@@ -6,7 +6,8 @@ import { PozivDugme } from "@/components/PozivDugme";
 import { SlikaBuketa } from "@/components/SlikaBuketa";
 import { BuketKartica } from "@/components/BuketKartica";
 import { RadnoStanje } from "@/components/RadnoStanje";
-import { buketPoSlugu, sviBuketi, formatCena } from "@/lib/buketi";
+import { buketPoSlugu, sviBuketi } from "@/lib/buketi";
+import { formatCena } from "@/lib/cena";
 import { kategorije, site } from "@/lib/site";
 
 /**
@@ -31,10 +32,14 @@ export async function generateMetadata({
   return {
     title: buket.naziv,
     description: buket.opis,
+    alternates: { canonical: `/buketi/${buket.slug}` },
     openGraph: {
       title: `${buket.naziv} · ${site.naziv}`,
       description: buket.opis,
       type: "article",
+      // Kad buket dobije fotografiju, ona postaje OG slika ove strane
+      // (umesto podrazumevane hero slike sajta).
+      ...(buket.slikaUrl ? { images: [buket.slikaUrl] } : {}),
     },
   };
 }
@@ -154,6 +159,39 @@ export default async function BuketStrana({
           </section>
         )}
       </article>
+
+      {/* Product structured data — samo kad buket ima fotografiju: bez slike
+          Google odbija Product rich rezultat (traži `image`), pa bi schema
+          bez nje bila prazan hod uz upozorenje. `offers` ide samo kad ima
+          cenu; „na upit" buketi ostaju bez ponude (nema izmišljene cene). */}
+      {buket.slikaUrl && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Product",
+              name: buket.naziv,
+              description: buket.opis,
+              image: `${site.url}${buket.slikaUrl}`,
+              category: kategorija?.naziv,
+              brand: { "@type": "Brand", name: site.naziv },
+              ...(buket.cenaOd !== null
+                ? {
+                    offers: {
+                      "@type": "Offer",
+                      price: buket.cenaOd,
+                      priceCurrency: "RSD",
+                      availability: "https://schema.org/InStock",
+                      url: `${site.url}/buketi/${buket.slug}`,
+                      seller: { "@type": "Florist", name: site.naziv },
+                    },
+                  }
+                : {}),
+            }),
+          }}
+        />
+      )}
     </main>
   );
 }

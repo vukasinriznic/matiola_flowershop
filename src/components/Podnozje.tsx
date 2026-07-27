@@ -47,7 +47,7 @@ export function Podnozje() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-tiho-tekst">
-              {site.adresa.ulica}, {site.adresa.grad}
+              {site.adresa.ulica}, {site.adresa.naselje}, {site.adresa.grad}
               <br />
               <span className="text-ink">{radnoRed}</span>
               <br />

@@ -4,6 +4,7 @@ import { Otkrij } from "@/components/Otkrij";
 import { BuketKartica } from "@/components/BuketKartica";
 import { BuketIzdvojen } from "@/components/BuketIzdvojen";
 import { KategorijaPlocica } from "@/components/KategorijaPlocica";
+import { LokalniBiznisSema } from "@/components/LokalniBiznisSema";
 import { PozivDugme } from "@/components/PozivDugme";
 import { RadnoStanje } from "@/components/RadnoStanje";
 import { istaknutiBuketi } from "@/lib/buketi";
@@ -66,7 +67,7 @@ export default async function Pocetna() {
           <Otkrij fokus>
             <div className="mb-10 space-y-2">
               <p className="nadnaslov">Za svaku priliku</p>
-              <h2 className="font-naslov text-4xl text-ink">Šta vam treba?</h2>
+              <h2 className="font-naslov text-4xl text-ink">Izaberite priliku</h2>
             </div>
           </Otkrij>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -105,7 +106,7 @@ export default async function Pocetna() {
               <span className="h-px w-8 bg-akcent/30" aria-hidden="true" />
             </div>
             <h2 className="mx-auto mt-5 max-w-xl font-naslov text-[2.5rem] leading-[1.08] text-ink sm:text-6xl">
-              Da složimo nešto samo za vas?
+              Napravimo vaš buket?
             </h2>
             <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-tiho-tekst">
               Recite nam povod i koga darujete. Cveće, boje i veličinu biramo
@@ -120,6 +121,10 @@ export default async function Pocetna() {
           </Otkrij>
         </div>
       </section>
+
+      {/* Florist structured data — najvažniji on-site signal za „cvećara
+          Kraljevo". Ista komponenta je i na kontaktu (isti @id, jedan entitet). */}
+      <LokalniBiznisSema />
     </main>
   );
 }

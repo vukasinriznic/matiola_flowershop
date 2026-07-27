@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { formatCena, type Buket } from "@/lib/buketi";
+import { formatCena } from "@/lib/cena";
+import type { Buket } from "@/lib/buketi";
 import { kategorije } from "@/lib/site";
 import { SlikaBuketa } from "./SlikaBuketa";
 

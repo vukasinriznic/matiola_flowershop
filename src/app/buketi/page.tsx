@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description:
     "Ponuda buketa Cvećare Matiola iz Kraljeva: za rođendane, venčanja, " +
     "godišnjice i sve prilike između. Pozovite i složićemo buket po vašoj želji.",
+  alternates: { canonical: "/buketi" },
 };
 
 export default async function BuketiStrana() {

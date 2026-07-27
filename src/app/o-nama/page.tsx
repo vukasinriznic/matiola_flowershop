@@ -41,6 +41,7 @@ const TEKST_ZA_POTVRDU = {
 export const metadata: Metadata = {
   title: "O nama",
   description: `${site.naziv} je mala cvećara u Kraljevu (${site.adresa.ulica}). Buketi se rade ručno, po porudžbini.`,
+  alternates: { canonical: "/o-nama" },
 };
 
 export default function ONamaStrana() {
@@ -85,7 +86,7 @@ export default function ONamaStrana() {
               <span className="h-px w-8 bg-akcent/30" aria-hidden="true" />
             </div>
             <h2 className="mx-auto mt-5 max-w-xl font-naslov text-[2.5rem] leading-[1.08] text-ink sm:text-6xl">
-              Da složimo nešto samo za vas?
+              Napravimo vaš buket?
             </h2>
             <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-tiho-tekst">
               Recite nam povod i koga darujete. Cveće, boje i veličinu biramo
