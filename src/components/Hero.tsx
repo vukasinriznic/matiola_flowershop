@@ -132,8 +132,12 @@ export function Hero() {
 
   return (
     <section ref={stazaRef} className="relative hero-staza">
-      {/* Lepljivi sloj — ostaje na ekranu dok se kroz stazu skroluje */}
-      <div className="hero-lepljivi sticky top-0 flex h-dvh items-center overflow-hidden">
+      {/* Lepljivi sloj — ostaje na ekranu dok se kroz stazu skroluje.
+          `h-[100svh]` (a NE h-dvh): svh je STABILAN — ne menja se dok se URL
+          bar telefona skuplja/širi, pa `object-cover` slika ne reframe-uje
+          (nema „zuma na skrol"). Kao utility izbegava sukob slojeva sa CSS
+          klasom (utilities pobeđuju components). Na desktopu svh == vh. */}
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         {/* Video pozadina.
             `isolate`: video je composited sloj, a dva zastora iznad njega nisu.
             Nav ima backdrop-filter, pa se pri svakoj promeni njegovog layer
