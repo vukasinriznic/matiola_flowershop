@@ -34,8 +34,9 @@ export const site = {
   instagram: "https://www.instagram.com/cvecara_matiola/",
 
   /**
-   * Radno vreme. Poznato je samo da se zatvara u 20:00 —
-   * TODO(vlasnica): potvrditi otvaranje i vikend.
+   * Radno vreme (potvrdila vlasnica 27.07.2026): Pon–Sub 08–20, Ned 09–17.
+   * Jedini izvor — iz njega se izvode footer, kontakt tabela, „Sada otvoreno"
+   * stanje i schema.org openingHoursSpecification.
    */
   radnoVreme: [
     { dan: "Ponedeljak", od: "08:00", do: "20:00" },
@@ -44,7 +45,7 @@ export const site = {
     { dan: "Četvrtak", od: "08:00", do: "20:00" },
     { dan: "Petak", od: "08:00", do: "20:00" },
     { dan: "Subota", od: "08:00", do: "20:00" },
-    { dan: "Nedelja", od: "08:00", do: "14:00" },
+    { dan: "Nedelja", od: "09:00", do: "17:00" },
   ],
 } as const;
 
