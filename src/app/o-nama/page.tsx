@@ -8,39 +8,33 @@ import { RadnoStanje } from "@/components/RadnoStanje";
 import { site } from "@/lib/site";
 
 /**
- * ⚠️ SVE U OVOM BLOKU JE IZMIŠLJENO I NE SME U PRODUKCIJU.
- *
- * Vukašin je 21.07.2026. tražio popunjen tekst da vidi kako strana izgleda,
- * dok vlasnica ne pošalje pravu priču. Ovo su tvrdnje o STVARNOJ firmi —
- * godina osnivanja, ime vlasnice i način rada nisu provereni ni sa kim.
- *
- * Sve nepotvrđeno je namerno skupljeno OVDE, a ne razasuto po JSX-u, da se
- * vidi tačno šta treba zameniti i da ništa ne ostane previđeno.
- *
- * TODO(vlasnica): potvrditi svaku stavku, pa obrisati ovaj komentar.
+ * Sadržaj strane „O nama" — PRAVI tekst vlasnice (Loleta Minić), poslat
+ * 02.08.2026. Skraćen i blago prilagođen za SEO (spomenut Kraljevo, uz „buket"
+ * i „aranžman"), ali sve bitno je zadržano: otvaranje (januar 2025), misija,
+ * način rada i odnos prema kupcima. Zamenjuje raniji privremeni (izmišljeni)
+ * tekst.
  */
-const TEKST_ZA_POTVRDU = {
-  godinaOsnivanja: "2011",
-  imeVlasnice: "Snežana",
-  // Rečenice ispod su napisane da zvuče kao mala porodična cvećara — nisu
-  // ničije reči i verovatno ih treba prepisati vlasničinim jezikom.
+const oNama = {
+  godinaOsnivanja: "2025",
+  imeVlasnice: "Loleta Minić",
   uvod:
-    "Matiola je mala cvećara u Kraljevu. Ne pravimo bukete unapred da stoje " +
-    "u izlogu - svaki se slaže onda kada ga neko naruči, od cveća koje je te " +
-    "nedelje stiglo.",
+    "Cvećara Matiola u Kraljevu otvorila je vrata u januaru 2025, sa željom " +
+    "da svaki cvet prenese emociju i ulepša nečiji poseban trenutak.",
   prica:
-    "Počelo je iz ljubavi prema cveću i jedne male tezge na pijaci. Danas je " +
-    "to radnja u Žičkoj, ali se ništa bitno nije promenilo - i dalje sami " +
-    "biramo svaki cvet i sami vezujemo svaki buket.",
+    "Sve je počelo iz ljubavi prema cveću i želje da nastane mesto gde je " +
+    "svaki aranžman više od običnog buketa. Vodi nas ideja da cveće kaže ono " +
+    "što reči ponekad ne mogu, pa svaki buket radimo sa pažnjom i " +
+    "posvećenošću — prilagođen vašoj želji i prilici za koju je namenjen.",
   odnosPremaKupcima:
-    "Volimo kad nam se javite i ispričate za koga je buket. Iz toga se " +
-    "najbolje vidi šta treba: da li nešto tiho i belo, ili nešto što će " +
-    "nasmejati čim se ugleda.",
+    "Naši kupci su nam na prvom mestu. Rado ćemo vas saslušati, pomoći pri " +
+    "izboru i zajedno pronaći savršeno cveće za svaku priliku — poklon, " +
+    "slavlje ili znak pažnje iz srca. Radujemo se vašoj poseti i buketu koji " +
+    "ćemo stvoriti zajedno.",
 } as const;
 
 export const metadata: Metadata = {
   title: "O nama",
-  description: `${site.naziv} je mala cvećara u Kraljevu (${site.adresa.ulica}). Buketi se rade ručno, po porudžbini.`,
+  description: `${site.naziv} u Kraljevu (${site.adresa.naselje}), od 2025. Ručno rađeni buketi i aranžmani, prilagođeni vašoj želji i prilici.`,
   alternates: { canonical: "/o-nama" },
 };
 
@@ -49,7 +43,7 @@ export default function ONamaStrana() {
     <main className="flex-1">
       {/* Uvodna sekvenca — fotografija lokala fiksirana na vrhu raste skrolom
           do punog ekrana, pa se preko nje otkriva tekst (vidi UvodONama.tsx). */}
-      <UvodONama uvod={TEKST_ZA_POTVRDU.uvod} />
+      <UvodONama uvod={oNama.uvod} />
 
       {/* Priča u roze sekciji — pasusi se otkrivaju karakter po karakter na
           skrol (TekstScrub), istim potpisom kao tekst u uvodnoj sekvenci;
@@ -57,17 +51,17 @@ export default function ONamaStrana() {
       <section className="border-y border-granica bg-sekcija">
         <div className="mx-auto max-w-3xl space-y-10 px-6 py-24">
           <TekstScrub
-            tekst={TEKST_ZA_POTVRDU.prica}
+            tekst={oNama.prica}
             className="font-naslov text-2xl leading-relaxed text-ink sm:text-3xl"
           />
           <TekstScrub
-            tekst={TEKST_ZA_POTVRDU.odnosPremaKupcima}
+            tekst={oNama.odnosPremaKupcima}
             className="font-naslov text-2xl leading-relaxed text-ink sm:text-3xl"
           />
           <Otkrij>
             <p className="text-sm text-tiho-tekst">
-              — {TEKST_ZA_POTVRDU.imeVlasnice}, Cvećara Matiola, od{" "}
-              {TEKST_ZA_POTVRDU.godinaOsnivanja}.
+              — {oNama.imeVlasnice}, vlasnica Cvećare Matiola · od{" "}
+              {oNama.godinaOsnivanja}.
             </p>
           </Otkrij>
         </div>
