@@ -44,7 +44,7 @@
 
   /* Tipografija */
   --font-naslov: var(--font-naslov-font), Georgia, serif;
-  --font-telo: var(--font-inter), system-ui, sans-serif;
+  --font-telo: var(--font-telo-font), system-ui, sans-serif;
 
   /* Radijusi */
   --radius-nezno: 2px;
@@ -585,6 +585,10 @@
     position: relative;
     z-index: 1;
     color: var(--dt-tekst);
+    /* 700 namerno: telo je Lato koji nema težinu 500, pa bi `font-medium` sa
+       dugmeta palo na 400 i delovalo preslabo. Ovde na tekstu dugmeta (sopstveno
+       pravilo pobeđuje nasleđeno) — pokriva sva dugmad jednom izmenom. */
+    font-weight: 700;
     transition: color 200ms ease;
   }
 

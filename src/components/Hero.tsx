@@ -195,7 +195,7 @@ export function Hero() {
               Playfair traži bar 1.00 — vidi merenje u DIZAJN.md.
               Ulaz reč po reč: svaka reč je inline-block (.hero-rec) sa svojim
               kašnjenjem; razmaci `{" "}` drže reči razdvojene. */}
-          <h1 className="mt-5 font-naslov text-6xl leading-[1.12] text-ink sm:text-7xl lg:text-8xl">
+          <h1 className="mt-5 font-naslov text-6xl leading-[1.2] text-ink sm:text-7xl lg:text-8xl">
             <span className="hero-rec" style={kasni(220)}>
               Svaki
             </span>{" "}

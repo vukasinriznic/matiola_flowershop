@@ -79,7 +79,7 @@ export default function ONamaStrana() {
               <p className="nadnaslov">Po vašoj želji</p>
               <span className="h-px w-8 bg-akcent/30" aria-hidden="true" />
             </div>
-            <h2 className="mx-auto mt-5 max-w-xl font-naslov text-[2.5rem] leading-[1.08] text-ink sm:text-6xl">
+            <h2 className="mx-auto mt-5 max-w-xl font-naslov text-[2.5rem] leading-[1.2] text-ink sm:text-6xl">
               Napravimo vaš buket?
             </h2>
             <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-tiho-tekst">

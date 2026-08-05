@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
-import { Lora, Inter } from "next/font/google";
+import { Playfair_Display, Lato } from "next/font/google";
 import { site } from "@/lib/site";
 import { GlatkiSkrol } from "@/components/GlatkiSkrol";
 import { Zaglavlje } from "@/components/Zaglavlje";
 import { Podnozje } from "@/components/Podnozje";
 import "./globals.css";
 
-// latin-ext je obavezan — bez njega se č, ć, š, ž i đ crtaju iz fallback fonta.
+// latin-ext je OBAVEZAN subset — bez njega se č, ć, š, ž i đ crtaju iz fallback
+// fonta (istorija: Cormorant je odbačen jer su mu kvačice lebdele na 83% visine;
+// merenje u DIZAJN.md).
 //
-// Zamenio Cormorant Garamond (18.07.2026): Cormorant crta kvačice na č/ć/š/ž
-// na 83% visine malog slova iznad njega — dvostruko dalje od svih poređenih
-// fontova (44–56%; Georgia 55%). Na naslovima je izgledalo kao da dijakritici
-// lebde odvojeno, a na srpskom su u skoro svakom naslovu. Merenje je u
-// DIZAJN.md. Lora je 48% i pravljena je i za ćirilicu, pa su dijakritici
-// crtani namerno, a ne naknadno dodati.
-const lora = Lora({
+// Playfair Display (naslovi): elegantan serif visokog kontrasta, „butik/venčanje"
+// ton. Podržava latin-ext. Kvačice (č/ć/š/ž) mu stoje visoko, pa višered naslova
+// traži veći prored — tesni su podignuti na leading-[1.2] (hero, CTA).
+const playfair = Playfair_Display({
   variable: "--font-naslov-font",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Lato (telo): topao humanistički sans, latin-ext. NEMA težinu 500 (ima 400/700).
+// Dugmad su zato fiksirana na 700 preko `.dt-oznaka` u globals.css (ne `font-medium`).
+const lato = Lato({
+  variable: "--font-telo-font",
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -66,7 +68,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="sr" className={`${lora.variable} ${inter.variable} h-full`}>
+    <html lang="sr" className={`${playfair.variable} ${lato.variable} h-full`}>
       {/* Zaglavlje i podnožje stoje OVDE, a ne po stranama: isti su svuda, a
           zaglavlje je `fixed` pa i ne sme da se remontira pri navigaciji —
           inače bi se load-ulaz nava vrteo iznova na svaki klik. Svaka strana
