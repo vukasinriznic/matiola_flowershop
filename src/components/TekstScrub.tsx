@@ -24,6 +24,14 @@ const KORAK = 0.1; // stagger između susednih karaktera
 const TRAJANJE = 1; // "duration" paljenja jednog karaktera, u istoj skali
 const TINJANJE = 0.3; // početna opacity karaktera
 
+// Prozor okidanja, kao udeo visine ekrana gde se nalazi VRH pasusa:
+// napredak je 0 kad vrh stigne na POCETAK*vh, 1 na KRAJ*vh. Nekad je start bio
+// na 1.0 ('top bottom' — čim vrh dotakne dno ekrana); spušten na 0.9 da paljenje
+// krene za nijansu kasnije, kad tekst malo uđe u ekran. Opseg (POCETAK−KRAJ =
+// 0.5vh) je isti kao pre, pa je brzina paljenja nepromenjena — samo start kasni.
+const POCETAK = 0.9;
+const KRAJ = 0.4;
+
 const stegni = (v: number) => Math.min(Math.max(v, 0), 1);
 const circOut = (k: number) => Math.sqrt(1 - (1 - k) * (1 - k));
 
@@ -44,8 +52,9 @@ export function TekstScrub({
 
     const vh = window.innerHeight;
     const vrh = el.getBoundingClientRect().top;
-    // 'top bottom' → 'top center' sa referenta.
-    const napredak = stegni((vh - vrh) / (vh / 2));
+    // Pomeren „top bottom" → „top center" prozor (vidi POCETAK/KRAJ): start je
+    // spušten za nijansu, da tekst prvo malo uđe u ekran pa krene paljenje.
+    const napredak = stegni((POCETAK * vh - vrh) / ((POCETAK - KRAJ) * vh));
 
     const charovi = charoviRef.current;
     const n = charovi.length;
