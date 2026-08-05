@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CtaSekcija } from "@/components/CtaSekcija";
 import { Otkrij } from "@/components/Otkrij";
-import { PozivDugme } from "@/components/PozivDugme";
 import { TekstScrub } from "@/components/TekstScrub";
 import { UvodONama } from "@/components/UvodONama";
-import { RadnoStanje } from "@/components/RadnoStanje";
 import { site } from "@/lib/site";
 
 /**
@@ -67,42 +66,21 @@ export default function ONamaStrana() {
         </div>
       </section>
 
-      {/* Poziv na akciju — ista postavka kao CTA na početnoj (page.tsx), po
-          dogovoru: bez roze materijala i zrna (pozadina ostaje canvas) i sa
-          zadržanim linkom ka ponudi buketa na dnu. */}
-      <section>
-        <div className="mx-auto max-w-3xl px-6 py-28 text-center sm:py-32">
-          <Otkrij fokus>
-            {/* Diskretan detalj — nadnaslov uokviren tankim crticama. */}
-            <div className="flex items-center justify-center gap-3">
-              <span className="h-px w-8 bg-akcent/30" aria-hidden="true" />
-              <p className="nadnaslov">Po vašoj želji</p>
-              <span className="h-px w-8 bg-akcent/30" aria-hidden="true" />
-            </div>
-            <h2 className="mx-auto mt-5 max-w-xl font-naslov text-[2.5rem] leading-[1.2] text-ink sm:text-6xl">
-              Napravimo vaš buket?
-            </h2>
-            <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-tiho-tekst">
-              Recite nam povod i koga darujete. Cveće, boje i veličinu biramo
-              zajedno, telefonom ili u radnji.
-            </p>
-            <PozivDugme className="dugme-tecno mt-10 inline-block px-9 py-4.5 text-base font-medium">
-              <span className="dt-oznaka">Pozovi {site.telefonPrikaz}</span>
-            </PozivDugme>
-            <div className="mt-6 flex justify-center">
-              <RadnoStanje />
-            </div>
-            <p className="mt-8 text-sm">
-              <Link
-                href="/buketi"
-                className="text-akcent transition-colors duration-200 hover:text-akcent-tamni"
-              >
-                Pogledajte ponudu buketa →
-              </Link>
-            </p>
-          </Otkrij>
-        </div>
-      </section>
+      {/* Poziv na akciju — ISTA deljena komponenta kao na početnoj, samo bela
+          varijanta (belo) + link ka ponudi buketa u podnožju. */}
+      <CtaSekcija
+        belo
+        podnozje={
+          <p className="mt-8 text-sm">
+            <Link
+              href="/buketi"
+              className="text-akcent transition-colors duration-200 hover:text-akcent-tamni"
+            >
+              Pogledajte ponudu buketa →
+            </Link>
+          </p>
+        }
+      />
     </main>
   );
 }
