@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { LokalniBiznisSema } from "@/components/LokalniBiznisSema";
-import { MapaFacada } from "@/components/MapaFacada";
 import { PozivDugme } from "@/components/PozivDugme";
 import { RadnoStanje } from "@/components/RadnoStanje";
 import { grupisiRadnoVreme } from "@/lib/radnoVreme";
@@ -137,10 +136,16 @@ export default function KontaktStrana() {
             {/* Mapa raste sa levom kolonom (h-full), a min-visina čuva format
                 na telefonu gde je kolona ispod informacija. */}
             <div className="relative h-full min-h-[380px] overflow-hidden rounded-nezno border border-granica bg-sekcija lg:min-h-[480px]">
-              <MapaFacada
-                embedUrl={mapaEmbedUrl}
-                naslov={site.naziv}
-                adresa={punaAdresa}
+              {/* Mapa se učitava sama (bez klika). `loading="lazy"`: na desktopu
+                  je u prvom ekranu pa se povuče odmah, na telefonu čim se
+                  doskroluje — u oba slučaja bez radnje korisnika. */}
+              <iframe
+                src={mapaEmbedUrl}
+                title={`Mapa: ${site.naziv}, ${punaAdresa}`}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full border-0"
               />
             </div>
           </div>
