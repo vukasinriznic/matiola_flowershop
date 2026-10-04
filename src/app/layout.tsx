@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Lato } from "next/font/google";
+import { Playfair_Display, Lato, Parisienne } from "next/font/google";
 import { site } from "@/lib/site";
 import { GlatkiSkrol } from "@/components/GlatkiSkrol";
 import { Zaglavlje } from "@/components/Zaglavlje";
@@ -26,6 +26,17 @@ const lato = Lato({
   variable: "--font-telo-font",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "700"],
+  display: "swap",
+});
+
+// Parisienne (rukopis): elegantan skript, SAMO za akcenat u hero naslovu
+// („nosi uspomenu"). Ima samo `latin` subset — zato isključivo za tekst bez
+// kvačica; trenutni hero ih nema. Ako hero dobije č/ć/š/ž u skript delu, mora
+// se zameniti fontom sa latin-ext podrškom.
+const parisienne = Parisienne({
+  variable: "--font-rukopis-font",
+  subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });
 
@@ -68,7 +79,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="sr" className={`${playfair.variable} ${lato.variable} h-full`}>
+    <html
+      lang="sr"
+      className={`${playfair.variable} ${lato.variable} ${parisienne.variable} h-full`}
+    >
       {/* Zaglavlje i podnožje stoje OVDE, a ne po stranama: isti su svuda, a
           zaglavlje je `fixed` pa i ne sme da se remontira pri navigaciji —
           inače bi se load-ulaz nava vrteo iznova na svaki klik. Svaka strana

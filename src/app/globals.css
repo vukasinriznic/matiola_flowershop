@@ -45,6 +45,7 @@
   /* Tipografija */
   --font-naslov: var(--font-naslov-font), Georgia, serif;
   --font-telo: var(--font-telo-font), system-ui, sans-serif;
+  --font-rukopis: var(--font-rukopis-font), cursive; /* skript akcent u hero naslovu */
 
   /* Radijusi */
   --radius-nezno: 2px;
@@ -356,6 +357,23 @@
     animation: hero-fokus 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--kasni, 0ms);
     will-change: transform, filter, opacity;
+  }
+
+  /* Rukopisni akcenat u hero naslovu („nosi uspomenu") — suptilan gradijent
+     roze→burgundy preko samog teksta (background-clip: text). Prelaz je skoro
+     vertikalan i između bliskih tonova (akcent → akcent-tamni), pa je efektan
+     ali ne kič. Zamenjuje `text-akcent` na tim rečima. */
+  .hero-rukopis {
+    /* Vidljiv prelaz: roze (akcent) → duboka vinska. `akcent-tamni` je bio
+       prblizu pa se nije video; kraj je spušten na #6f2436 za jasan gradijent.
+       Skoro-horizontalan (100deg) da se čita levo→desno kroz ceo izraz. */
+    background-image: linear-gradient(100deg, var(--color-akcent) 0%, #6f2436 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Parisienne potezi prelaze preko kutije slova; bez paddinga bi krajnji
+       potez („u") ostao van gradijent-kutije i delovao odsečeno. */
+    padding: 0 0.3em;
   }
 
   /* Dugmad — pop. Anima dira SAMO opacity + `translate` (ne `transform`), pa

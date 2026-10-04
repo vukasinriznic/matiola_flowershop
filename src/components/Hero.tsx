@@ -203,11 +203,15 @@ export function Hero() {
               buket
             </span>
             <br />
-            <span className="hero-rec" style={kasni(440)}>
-              nosi
-            </span>{" "}
-            <span className="hero-rec" style={kasni(550)}>
-              uspomenu
+            {/* „nosi uspomenu" — rukopis (Parisienne) sa gradijentom roze→burgundy.
+                JEDAN span (ne dve reči): gradijent teče kroz ceo izraz pa se vidi,
+                a unutrašnji potez („i" na kraju „nosi") nije na rubu kutije pa se
+                ne seče. Spoljne poteze obuhvata padding u .hero-rukopis. */}
+            <span
+              className="hero-rec hero-rukopis font-rukopis text-7xl sm:text-8xl lg:text-9xl"
+              style={kasni(440)}
+            >
+              nosi uspomenu
             </span>
           </h1>
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
