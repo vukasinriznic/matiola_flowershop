@@ -23,6 +23,7 @@ export function BuketIzdvojen({ buket }: { buket: Buket }) {
           naziv={buket.naziv}
           slug={buket.slug}
           prioritet
+          sizes="(min-width: 1152px) 576px, (min-width: 640px) 50vw, 100vw"
           klasa="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </div>

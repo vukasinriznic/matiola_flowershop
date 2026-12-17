@@ -23,12 +23,17 @@ export function SlikaBuketa({
   slug,
   prioritet = false,
   klasa = "",
+  // `sizes` mora da odgovara STVARNOJ prikaznoj širini, inače next/image povuče
+  // manju sliku pa je naduva (mutno). Default je za kartice u gridu (33vw);
+  // velike slike (detalj, istaknut) prosleđuju svoj veći `sizes`.
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
 }: {
   slikaUrl: string | null;
   naziv: string;
   slug: string;
   prioritet?: boolean;
   klasa?: string;
+  sizes?: string;
 }) {
   if (slikaUrl) {
     return (
@@ -37,7 +42,8 @@ export function SlikaBuketa({
         alt={`Buket „${naziv}" — Cvećara Matiola, Kraljevo`}
         fill
         priority={prioritet}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        quality={90}
+        sizes={sizes}
         className={`object-cover ${klasa}`}
       />
     );

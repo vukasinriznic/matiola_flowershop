@@ -82,6 +82,7 @@ export default async function BuketStrana({
                 naziv={buket.naziv}
                 slug={buket.slug}
                 prioritet
+                sizes="(min-width: 1152px) 544px, (min-width: 1024px) 50vw, 100vw"
               />
             </div>
           </Otkrij>
