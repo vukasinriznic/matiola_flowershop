@@ -9,16 +9,26 @@ se botanička zamena (gradijent), pa nedostatak slike ne kvari stranu.
 Fajl mora da se zove tačno kao `slug` buketa iz `src/lib/buketi.ts`, plus
 ekstenzija. Traže se ovim redom: `.jpg` → `.jpeg` → `.png` → `.webp`.
 
-| Buket | Ime fajla |
-|---|---|
-| Šebojeva tišina | `sebojeva-tisina.jpg` |
-| Kraljevačko jutro | `kraljevacko-jutro.jpg` |
-| Beli zavet | `beli-zavet.jpg` |
-| Tiho saučešće | `tiho-saucesce.jpg` |
-| Prva godišnjica | `prva-godisnjica.jpg` |
-| Zelena soba | `zelena-soba.jpg` |
+| Buket | Kategorija | Ime fajla |
+|---|---|---|
+| Roze raskoš | Ljubav | `roze-raskos.jpeg` |
+| Tri reči | Ljubav | `tri-reci.jpeg` |
+| Pet sunaca | Rođendan | `pet-sunaca.jpeg` |
+| Sunčane gerbere | Rođendan | `suncane-gerbere.jpeg` |
+| Prvi pogled | Rođendan | `prvi-pogled.jpeg` |
+| Rumeni ljiljan | Ljubav | `rumeni-ljiljan.jpeg` |
+| Kala i ruža | Ljubav | `kala-i-ruza.jpeg` |
+| Rumena priča | Ljubav | `rumena-prica.jpeg` |
+| Roze san | Rođendan | `roze-san.jpeg` |
+| Svečano veče | Rođendan | `svecano-vece.jpeg` |
+| Bela kala | Venčanje | `bela-kala.jpeg` |
+| Bela tišina | Saučešće | `bela-tisina.jpeg` |
+| Prolećni pozdrav | Sezonsko | `prolecni-pozdrav.jpeg` |
+| Breskvino jutro | Sezonsko | `breskvino-jutro.jpeg` |
+| Lila oblak | Sezonsko | `lila-oblak.jpeg` |
+| Zelena soba | Sobne biljke | `zelena-soba.jpg` *(još bez fotke)* |
 
-Kad se doda nov buket u `buketi.ts`, njegova slika ide kao `<novi-slug>.jpg`.
+Kad se doda nov buket u `buketi.ts`, njegova slika ide kao `<novi-slug>.jpeg`.
 
 ## Format slike
 

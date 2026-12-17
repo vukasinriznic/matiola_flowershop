@@ -123,6 +123,14 @@ export default async function BuketStrana({
                 {formatCena(buket.cenaOd)}
               </p>
 
+              {/* Napomena: broj cvetova (i time veličina/cena) se bira pozivom —
+                  stoji na svakom buketu, jer nema korpe ni fiksne cene. */}
+              <p className="mt-3 max-w-md rounded-nezno bg-sekcija px-4 py-3 text-sm leading-relaxed text-ink">
+                <span className="font-medium">Broj cvetova birate pozivom.</span>{" "}
+                Recite koliko cvetova i koju veličinu želite — buket i cenu
+                prilagođavamo vama.
+              </p>
+
               {/* Poziv je jedina konverzija sajta — nema korpe ni forme. */}
               <div className="mt-8 space-y-4 border-t border-granica pt-8">
                 <PozivDugme className="dugme-tecno inline-block px-7 py-4 text-base font-medium">
