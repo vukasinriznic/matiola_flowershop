@@ -21,8 +21,8 @@ export default async function Pocetna() {
           CTA ton, bele kartice sa slikom i kratkim opisom „dižu se" sa nje, a
           fotke buketa i dalje nose boju. Bez gornje linije (border-b) — hero se
           gradijentom stapa u ovu roze, pa prelaz treba da ostane mek. */}
-      <section className="border-b border-granica bg-sekcija">
-        <div className="mx-auto max-w-6xl px-6 py-20">
+      <section className="bg-sekcija">
+        <div className="mx-auto max-w-6xl px-6 pb-16 pt-20">
           <Otkrij fokus>
             <div className="mb-10 flex items-end justify-between gap-6">
               <div className="space-y-2">
@@ -66,8 +66,8 @@ export default async function Pocetna() {
       </section>
 
       {/* Kategorije */}
-      <section className="border-y border-granica bg-sekcija">
-        <div className="mx-auto max-w-6xl px-6 py-20">
+      <section className="bg-sekcija">
+        <div className="mx-auto max-w-6xl px-6 pb-20 pt-16">
           <Otkrij fokus>
             <div className="mb-10 space-y-2">
               <p className="nadnaslov">Za svaku priliku</p>
