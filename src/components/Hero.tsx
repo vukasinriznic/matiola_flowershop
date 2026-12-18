@@ -180,6 +180,12 @@ export function Hero() {
               (Belo na tamnom zastoru je probano računski i PADA — video ima
               svetle delove do 0.95, pa bi trebao neupotrebljivo gust zastor.) */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_72%_62%_at_50%_48%,rgba(251,250,249,0.88)_0%,rgba(251,250,249,0.62)_40%,rgba(251,250,249,0.18)_75%,rgba(251,250,249,0.05)_100%)]" />
+          {/* Samo telefon: dodatni svetli sloj. Uspravan ekran uz `object-cover`
+              prikazuje samo centar kadra (tamni kristal) bez svetlih ivica koje
+              desktop vidi, pa je isečak ~12% tamniji (izmereno: svetlina 0.55
+              prema 0.62 celog kadra). Ovaj veo to izravnava; tekst je ink, pa mu
+              svetlija podloga samo podiže kontrast. */}
+          <div className="absolute inset-0 bg-canvas/35 sm:hidden" />
           {/* Blago stapanje sa sekcijom ispod — bledi u ROZE (sekcija), ne u
               belo, jer je sledeća sekcija („Buketi ovog meseca") roze; viši fade
               (h-48) daje mekši prelaz bez oštre linije. */}
