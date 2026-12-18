@@ -17,47 +17,52 @@ export default async function Pocetna() {
     <main className="flex-1">
       <Hero />
 
-      {/* Istaknuti buketi */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <Otkrij fokus>
-          <div className="mb-10 flex items-end justify-between gap-6">
-            <div className="space-y-2">
-              <p className="nadnaslov">Izdvojeno</p>
-              <h2 className="font-naslov text-4xl text-ink">
-                Buketi ovog meseca
-              </h2>
+      {/* Istaknuti buketi — meki rozi showcase (bg-sekcija): toplija podloga uz
+          CTA ton, bele kartice sa slikom i kratkim opisom „dižu se" sa nje, a
+          fotke buketa i dalje nose boju. Bez gornje linije (border-b) — hero se
+          gradijentom stapa u ovu roze, pa prelaz treba da ostane mek. */}
+      <section className="border-b border-granica bg-sekcija">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <Otkrij fokus>
+            <div className="mb-10 flex items-end justify-between gap-6">
+              <div className="space-y-2">
+                <p className="nadnaslov">Izdvojeno</p>
+                <h2 className="font-naslov text-4xl text-ink">
+                  Buketi ovog meseca
+                </h2>
+              </div>
+              <Link
+                href="/buketi"
+                className="hidden shrink-0 text-sm text-akcent transition-colors duration-200 hover:text-akcent-tamni sm:block"
+              >
+                Svi buketi →
+              </Link>
             </div>
-            <Link
-              href="/buketi"
-              className="hidden shrink-0 text-sm text-akcent transition-colors duration-200 hover:text-akcent-tamni sm:block"
-            >
-              Svi buketi →
-            </Link>
-          </div>
-        </Otkrij>
-
-        {prviIstaknut && (
-          <Otkrij>
-            <BuketIzdvojen buket={prviIstaknut} />
           </Otkrij>
-        )}
 
-        {ostaliIstaknuti.length > 0 && (
-          <div className="mt-16 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {ostaliIstaknuti.map((b, i) => (
-              <Otkrij key={b.id} kasnjenje={i * 90}>
-                <BuketKartica buket={b} />
-              </Otkrij>
-            ))}
-          </div>
-        )}
+          {prviIstaknut && (
+            <Otkrij>
+              <BuketIzdvojen buket={prviIstaknut} />
+            </Otkrij>
+          )}
 
-        <Link
-          href="/buketi"
-          className="mt-10 block text-sm text-akcent transition-colors duration-200 hover:text-akcent-tamni sm:hidden"
-        >
-          Svi buketi →
-        </Link>
+          {ostaliIstaknuti.length > 0 && (
+            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {ostaliIstaknuti.map((b, i) => (
+                <Otkrij key={b.id} kasnjenje={i * 90}>
+                  <BuketKartica buket={b} showcase />
+                </Otkrij>
+              ))}
+            </div>
+          )}
+
+          <Link
+            href="/buketi"
+            className="mt-10 block text-sm text-akcent transition-colors duration-200 hover:text-akcent-tamni sm:hidden"
+          >
+            Svi buketi →
+          </Link>
+        </div>
       </section>
 
       {/* Kategorije */}
@@ -86,7 +91,7 @@ export default async function Pocetna() {
       </section>
 
       {/* Poziv na akciju — deljena komponenta (ista i na /o-nama). */}
-      <CtaSekcija />
+      <CtaSekcija slikaPozadina="/kategorije/ljubav_i_godisnjica.jpg" />
 
       {/* Florist structured data — najvažniji on-site signal za „cvećara
           Kraljevo". Ista komponenta je i na kontaktu (isti @id, jedan entitet). */}

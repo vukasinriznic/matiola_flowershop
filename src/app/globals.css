@@ -515,14 +515,22 @@
     height: 200vh;
   }
   /* Izbor slika/video ide preko CSS-a (ne JS-a) da NE bude hidracionog swap-a:
-     na desktopu se vidi video (scrub), na dodiru/reduced statična slika
-     otvorenog cveta. Oba su u DOM-u; media upit odlučuje šta se prikazuje. */
+     video (scrub) je podrazumevan, statična slika samo za reduced-motion. Oba su
+     u DOM-u; media upit odlučuje šta se prikazuje. */
   .hero-slika {
     display: none;
   }
-  @media (prefers-reduced-motion: reduce), (pointer: coarse) {
-    /* svh (a ne dvh): stabilna visina — ne „diše" dok se URL bar telefona
-       skuplja/širi, pa slika ne poskakuje/zumira na skrol. */
+  /* Dodir (telefon/tablet): scrub OSTAJE uključen, ali staza je kraća (150svh,
+     a ne 200vh) pa se cvet otvori uz malo skrola — korisnik ne mora dugo da
+     skroluje. svh (ne dvh): stabilna visina, ne „diše" dok se URL bar skuplja. */
+  @media (pointer: coarse) {
+    .hero-staza {
+      height: 150svh;
+    }
+  }
+  /* SAMO reduced-motion je statičan: bez scrub-a, odmah otvoren cvet, staza na
+     jedan ekran. Dolazi POSLE `coarse` pravila da nadjača visinu kad oba važe. */
+  @media (prefers-reduced-motion: reduce) {
     .hero-staza {
       height: 100svh;
     }

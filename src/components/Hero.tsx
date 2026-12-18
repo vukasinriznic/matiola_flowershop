@@ -68,24 +68,24 @@ export function Hero() {
   }, [trajanje]);
 
   useEffect(() => {
-    // Odredi statični režim NEZAVISNO od videa — na mobilnom video ni ne
-    // postoji, pa detekcija mora da radi i kad je `videoRef` prazan.
+    // Statičan režim je SAMO reduced-motion. Dodir (telefon/tablet) sada TAKOĐE
+    // pušta scrub (zahtev): cvet se otvara na skrol, uz kraću stazu (CSS
+    // `.hero-staza` na `(pointer: coarse)`), pa se otvori uz malo skrola.
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const dodir = window.matchMedia("(pointer: coarse)").matches;
-    const jeStaticno = reduced || dodir;
+    const jeStaticno = reduced;
     setStaticno(jeStaticno);
 
-    // Statično (dodir/reduced) → CSS je već sakrio video i pokazao sliku;
-    // scrub se ne postavlja, a video se NE učitava (preload ostaje „none").
+    // Statično (reduced) → CSS je već sakrio video i pokazao sliku; scrub se ne
+    // postavlja, a video se NE učitava.
     if (jeStaticno) return;
 
     const v = videoRef.current;
     if (!v) return;
 
-    // Desktop: tek sada uključi učitavanje videa (SSR ga renderuje sa
-    // preload="none" da mobilni ne povuče 2.2MB pre nego što CSS/JS odluče).
+    // Uključi učitavanje videa (SSR ga renderuje sa preload="none"). Na dodiru
+    // to znači ~2.2MB i na mobilnom — svesan kompromis za scrub animaciju.
     v.preload = "auto";
     v.load();
 
@@ -180,8 +180,10 @@ export function Hero() {
               (Belo na tamnom zastoru je probano računski i PADA — video ima
               svetle delove do 0.95, pa bi trebao neupotrebljivo gust zastor.) */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_72%_62%_at_50%_48%,rgba(251,250,249,0.88)_0%,rgba(251,250,249,0.62)_40%,rgba(251,250,249,0.18)_75%,rgba(251,250,249,0.05)_100%)]" />
-          {/* Blago stapanje sa sekcijom ispod */}
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas to-transparent" />
+          {/* Blago stapanje sa sekcijom ispod — bledi u ROZE (sekcija), ne u
+              belo, jer je sledeća sekcija („Buketi ovog meseca") roze; viši fade
+              (h-48) daje mekši prelaz bez oštre linije. */}
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-sekcija to-transparent" />
         </div>
 
         {/* Sadržaj — centriran, bez opisnog pasusa: u hero-u stoje samo mesto,

@@ -21,9 +21,14 @@ import { site } from "@/lib/site";
 export function CtaSekcija({
   belo = false,
   podnozje,
+  slikaPozadina,
 }: {
   belo?: boolean;
   podnozje?: ReactNode;
+  /** Opcionalna foto-pozadina (npr. kategorijska slika). Preko nje ide roze veo
+   *  da tekst ostane čitljiv; kad je zadata, grančice se ne prikazuju (da ne
+   *  bude prebogato). */
+  slikaPozadina?: string;
 }) {
   return (
     <section
@@ -31,6 +36,27 @@ export function CtaSekcija({
         belo ? " cta-materijal--belo" : ""
       } relative overflow-hidden`}
     >
+      {slikaPozadina && (
+        <>
+          <Image
+            src={slikaPozadina}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="pointer-events-none absolute inset-0 select-none object-cover"
+          />
+          {/* Roze veo preko slike — jači u sredini (gde je tekst) da ostane
+              čitljiv, slabiji na vrhu i dnu da se slika jasnije vidi. Smanjen
+              (manje „belo"): slika sada probija više, a tekstualna zona ostaje
+              dovoljno prekrivena za kontrast. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(244,214,221,0.38)_0%,rgba(244,214,221,0.8)_30%,rgba(244,214,221,0.8)_72%,rgba(244,214,221,0.44)_100%)]"
+          />
+        </>
+      )}
+
       <div
         aria-hidden="true"
         className="cta-zrno pointer-events-none absolute inset-0"
@@ -38,25 +64,30 @@ export function CtaSekcija({
 
       {/* Dekorativne grančice šeboja (providni PNG-ovi). Izlaze van ivica —
           sekcija je overflow-hidden pa se čisto seku. Čist ukras: aria-hidden
-          + pointer-events-none, iza teksta. Od lg naviše (na manjem su pretesne). */}
-      <Image
-        src="/CTA_left.png"
-        alt=""
-        aria-hidden="true"
-        width={1024}
-        height={1536}
-        sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 20rem, 0px"
-        className="pointer-events-none absolute bottom-0 left-0 hidden h-auto -translate-x-4 select-none mix-blend-multiply lg:block lg:w-80 xl:w-96"
-      />
-      <Image
-        src="/CTA_right.png"
-        alt=""
-        aria-hidden="true"
-        width={1024}
-        height={1536}
-        sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 20rem, 0px"
-        className="pointer-events-none absolute bottom-0 right-0 hidden h-auto translate-x-4 select-none mix-blend-multiply lg:block lg:w-80 xl:w-96"
-      />
+          + pointer-events-none, iza teksta. Od lg naviše (na manjem su pretesne).
+          Ne prikazuju se kad postoji foto-pozadina (slika je tad ukras). */}
+      {!slikaPozadina && (
+        <>
+          <Image
+            src="/CTA_left.png"
+            alt=""
+            aria-hidden="true"
+            width={1024}
+            height={1536}
+            sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 20rem, 0px"
+            className="pointer-events-none absolute bottom-0 left-0 hidden h-auto -translate-x-4 select-none mix-blend-multiply lg:block lg:w-80 xl:w-96"
+          />
+          <Image
+            src="/CTA_right.png"
+            alt=""
+            aria-hidden="true"
+            width={1024}
+            height={1536}
+            sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 20rem, 0px"
+            className="pointer-events-none absolute bottom-0 right-0 hidden h-auto translate-x-4 select-none mix-blend-multiply lg:block lg:w-80 xl:w-96"
+          />
+        </>
+      )}
 
       <div className="relative mx-auto max-w-3xl px-6 py-28 text-center sm:py-32">
         <Otkrij fokus>

@@ -66,10 +66,10 @@ export default function ONamaStrana() {
         </div>
       </section>
 
-      {/* Poziv na akciju — ISTA deljena komponenta kao na početnoj, samo bela
-          varijanta (belo) + link ka ponudi buketa u podnožju. */}
+      {/* Poziv na akciju — IDENTIČNA kao na početnoj (ista roze podloga i ista
+          foto-pozadina); jedina razlika je link ka ponudi buketa u podnožju. */}
       <CtaSekcija
-        belo
+        slikaPozadina="/kategorije/ljubav_i_godisnjica.jpg"
         podnozje={
           <p className="mt-8 text-sm">
             <Link
